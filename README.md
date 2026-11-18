@@ -8,7 +8,7 @@
 One agent testing an app walks one path at a time and stops at the first plausible story. `/qa` splits the work: it launches **five subagents at once**, each owning a different slice of the app, then **reproduces every finding itself** before you see it.
 
 - **`/qa e2e`** (frontend): five real users drive the app in a browser the way people actually do: a first-timer, a mistake maker, an impatient user, an interrupted user, and an off-path user (deep links, skipped steps, mobile, keyboard only).
-- **`/qa data`** (backend): five analysts check the recent API and query changes against real data: API response vs DB rows, query logic, domain integrity, aggregates and time boundaries, and before-vs-after query results.
+- **`/qa data`** (backend): five analysts check the recent API and query changes against real data: API response vs DB rows, query logic, domain integrity, aggregates and time boundaries, before-vs-after query results, and performance (before/after `EXPLAIN ANALYZE` and endpoint latency for every changed query).
 - **`/qa`** or **`/qa all`** (default): both teams in one launch, ten agents. A side whose access is missing (no app URL, or no API or DB) is skipped and named in the report.
 
 Each side has its own oracle, and the code under test is never one:
