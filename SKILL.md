@@ -20,11 +20,11 @@ Each side has its own oracle; the code under test is never its own oracle.
 | mode | `all` | `all` (both sets in one launch), `e2e` or `frontend` (real users), `data` or `backend` (API and data analysts) |
 | target | current repo and its dev environment | URL, repo path, ticket key, feature name |
 | `--agents N` | `5` | 1-10 per mode |
-| `--model M` | `sonnet` (Sonnet 5.6) | Claude alias `sonnet` `opus` `haiku` `fable` or full id; non-Claude id (e.g. `gpt-6.3-astra`) for `data` only |
+| `--model M` | `sonnet` (Sonnet 5.6) | Supported Claude alias or full id; non-Claude id (e.g. `gpt-6.3-astra`) for `data` only |
 | `--effort E` | `medium` | `low` `medium` `high` `xhigh` `max` |
 | `--since REF` | merge-base with the default branch; last 7 days when the branch has no own commits | git ref or date |
 
-Arguments given in the request override any model routing in the user's own instructions for this run. Claude models launch through the host's subagent tool with that model and effort (Claude Code: `Agent` `model` + `effort`). A non-Claude model runs through a peer CLI (for Codex, the `call-agent` skill from cskwork/skills), and only in `data` mode: a Codex sandbox cannot launch Playwright Chromium (observed 2026-10), so a non-Claude model runs only the `data` side: `all` skips `e2e` and says why, and an explicit `e2e` stops with that reason. When the host cannot set model or effort, run its default and say so in the report.
+Honor the requested model, applicable restrictions and local routing. Use a compatible native subagent or an authorized peer via `call-agent`. Never call the host CLI recursively. Verify the requested model and effort before dispatch. Use only an authorized fallback and name it. If none is available mark that slice BLOCKED. Non-Claude workers handle `data` only. For `all`, report unavailable browser coverage separately. For explicit `e2e`, stop when no compatible worker can run it.
 
 ## Safety
 
@@ -73,7 +73,7 @@ Done when every changed path in `plan.md` maps to at least one slice or is marke
 
 ## 3. Launch
 
-Send every slice in one message so the delegates run in parallel (`all` mode sends both sets together). Claude Code: `Agent` with `subagent_type: general-purpose`, `model`, and `effort` from the arguments. Brief each delegate with this template, filled in:
+Launch only eligible slices in parallel. Use each slice’s confirmed model, effort and authorized tool. In Claude Code, use the general-purpose Agent for eligible Claude slices. Keep blocked slices out of the launch and name them in the report. Use this brief for each delegate.
 
 ```
 Goal: find real defects in <slice> of <target> as <persona | analyst lens>. Find and propose; change nothing.

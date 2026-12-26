@@ -174,7 +174,7 @@
           <tr><td>mode</td><td><code>all</code></td><td><code>all</code> <code>e2e</code>/<code>frontend</code> <code>data</code>/<code>backend</code></td></tr>
           <tr><td>target</td><td data-i18n="def_target">현재 저장소와 dev 환경</td><td data-i18n="val_target">URL, 저장소 경로, 티켓 키, 기능 이름</td></tr>
           <tr><td><code>--agents N</code></td><td><code>5</code></td><td data-i18n="val_agents">모드당 1-10</td></tr>
-          <tr><td><code>--model M</code></td><td><code>sonnet</code> (Sonnet 5.5)</td><td data-i18n="val_model">sonnet, opus, haiku, fable 또는 전체 모델 id</td></tr>
+          <tr><td><code>--model M</code></td><td><code>sonnet</code> (Sonnet 5.6)</td><td data-i18n="val_model">지원되는 Claude 별칭 또는 전체 모델 ID. Claude 외 모델은 data 전용입니다.</td></tr>
           <tr><td><code>--effort E</code></td><td><code>medium</code></td><td><code>low</code> <code>medium</code> <code>high</code> <code>xhigh</code> <code>max</code></td></tr>
           <tr><td><code>--since REF</code></td><td data-i18n="def_since">기본 브랜치와의 merge-base</td><td data-i18n="val_since">git ref 또는 날짜</td></tr>
         </tbody>
@@ -251,7 +251,7 @@ const I18N = {
     s5_h: "보고와 적용", s5_p: "심각도별 개수, 증거와 수정안이 담긴 표, 못 본 범위를 보고하고, 적용할 수정을 묻습니다. 승인한 것만 하나씩 적용하고 재현을 다시 돌립니다.",
     opt_h: "옵션", th_arg: "인자", th_def: "기본값", th_val: "값",
     def_target: "현재 저장소와 dev 환경", val_target: "URL, 저장소 경로, 티켓 키, 기능 이름",
-    val_agents: "모드당 1-10", val_model: "sonnet, opus, haiku, fable 또는 전체 모델 id",
+    val_agents: "모드당 1-10", val_model: "지원되는 Claude 별칭 또는 전체 모델 ID. Claude 외 모델은 data 전용입니다.",
     def_since: "기본 브랜치와의 merge-base", val_since: "git ref 또는 날짜",
     safe_h: "안전 장치",
     safe1: "운영 환경은 범위 밖입니다. 첫 쿼리 전에 DB 호스트를 확인합니다.",
@@ -290,7 +290,7 @@ const I18N = {
     s5_h: "Report and apply", s5_p: "Severity counts, a table with evidence and fix proposals, coverage gaps, then one question: which fixes to apply. Approved fixes go in one at a time, with the repro re-run.",
     opt_h: "Options", th_arg: "Arg", th_def: "Default", th_val: "Values",
     def_target: "current repo and its dev environment", val_target: "URL, repo path, ticket key, feature name",
-    val_agents: "1-10 per mode", val_model: "sonnet, opus, haiku, fable, or a full model id",
+    val_agents: "1-10 per mode", val_model: "Supported Claude alias or full model ID. Other providers are limited to data.",
     def_since: "merge-base with the default branch", val_since: "git ref or date",
     safe_h: "Safety",
     safe1: "Production is out of scope; the DB host is checked before the first query.",
